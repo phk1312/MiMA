@@ -7,8 +7,10 @@ Zugeschnitten auf eine **Mittelschule mit ca. 150 Schüler:innen** (2 Klassen je
 
 ## So nutzen Sie dieses Repository
 
-- **Zum Suchen und Blättern (mit einklappbaren Überschriften):**
-  👉 [**Handbuch-Gesamt.md**](Handbuch-Schulentwicklung/Handbuch-Gesamt.md) — alle Kapitel in einem Dokument. Überschriften lassen sich auf- und zuklappen; Inhaltsverzeichnis oben; Volltextsuche mit Strg+F / Cmd+F.
+- **Als Word-Dokument (zum Bearbeiten, Weitergeben, Drucken):**
+  👉 [**Handbuch-Schulentwicklung.docx**](Handbuch-Schulentwicklung/Handbuch-Schulentwicklung.docx) — komplette Fassung mit Überschriften-Navigation (Word-Navigationsbereich) und automatischem Inhaltsverzeichnis. Beim ersten Öffnen in Word das Inhaltsverzeichnis mit Rechtsklick → „Felder aktualisieren“ (F9) füllen.
+- **Zum Suchen und Blättern online (mit einklappbaren Überschriften):**
+  👉 [**Handbuch-Gesamt.md**](Handbuch-Schulentwicklung/Handbuch-Gesamt.md) — alle Kapitel in einem Dokument. Überschriften auf-/zuklappbar; Inhaltsverzeichnis oben; Volltextsuche mit Strg+F / Cmd+F.
 - **Zum Verlinken, Drucken, einzeln Bearbeiten:** die nummerierten Einzeldateien unten.
 
 ---
