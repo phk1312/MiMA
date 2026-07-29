@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Schulplaner – Schuljahr 2026/27</title>
+<style>
+  :root{
+    --paper:#F5F2EA;
+    --paper-alt:#ECE7D8;
+    --white:#FFFDF8;
+    --line:#DBD3BC;
+    --ink:#22261F;
+    --ink-soft:#6B6558;
+    --forest:#2E4F35;
+    --forest-deep:#203A27;
+    --forest-soft:#E3EAE1;
+    --ochre:#B0801E;
+    --ochre-soft:#F1E3C1;
+    --rust:#A8483A;
+    --rust-soft:#F2DEDA;
+    --slate:#45607A;
+    --plum:#7A4F6B;
+    --moss:#5C7A52;
+    --gray:#6B6558;
+
+    /* Systemschriften statt Google Fonts: funktioniert offline,
+       lädt nichts von externen Servern nach. */
+    --font-sans:'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    --font-serif:'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+    --font-mono:ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-sans); -webkit-font-smoothing:antialiased;
+  }
+  .app{max-width:960px; margin:0 auto; padding:28px 20px 90px;}
+
+  /* ---------- Header ---------- */
+  .app-header{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    flex-wrap:wrap; gap:12px;
+    border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:14px;
+  }
+  .brand{display:flex; align-items:baseline; gap:12px;}
+  .brand-badge{
+    font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:.12em;
+    color:var(--white); background:var(--forest); padding:4px 8px; border-radius:4px;
+    position:relative; top:-2px;
+  }
+  h1{font-family:var(--font-serif); font-weight:600; font-size:32px; margin:0; line-height:1;}
+  h1 .slash{color:var(--ochre); font-weight:400;}
+  .status-line{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); text-align:right;}
+  .status-line b{color:var(--forest);}
+
+  /* ---------- Werkzeugleiste ---------- */
+  .toolbar{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    background:var(--white); border:1px solid var(--line); border-radius:8px;
+    padding:9px 12px; margin-bottom:14px; font-size:12.5px;
+  }
+  .toolbar .hint{color:var(--ink-soft);}
+  .toolbar .spacer{flex:1;}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    font-family:var(--font-sans); font-size:12.5px; font-weight:600;
+    padding:7px 13px; border-radius:18px; cursor:pointer;
+    border:1.5px solid var(--line); background:var(--white); color:var(--ink);
+  }
+  .btn:hover{border-color:var(--forest);}
+  .btn:disabled{opacity:.45; cursor:default;}
+  .btn:focus-visible{outline:2px solid var(--forest); outline-offset:2px;}
+  .btn-primary{background:var(--forest); border-color:var(--forest); color:var(--white);}
+  .btn-primary:hover{background:var(--forest-deep);}
+  .btn-danger{color:var(--rust); border-color:var(--rust-soft);}
+  .btn-danger:hover{border-color:var(--rust); background:var(--rust-soft);}
+  .btn-mono{font-family:var(--font-mono); font-size:12px;}
+  .btn-ghost{border-style:dashed; border-color:var(--forest); color:var(--forest); background:transparent;}
+  .btn-ghost:hover{background:var(--forest-soft);}
+
+  /* ---------- Tabs ---------- */
+  .tabbar{display:flex; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;}
+  .tab{
+    font-family:var(--font-sans); font-size:13.5px; font-weight:600; padding:9px 18px;
+    border:1.5px solid var(--line); border-radius:20px;
+    background:var(--white); color:var(--ink-soft); cursor:pointer;
+  }
+  .tab:hover{border-color:var(--forest);}
+  .tab[aria-selected="true"]{background:var(--forest); border-color:var(--forest); color:var(--white);}
+  .tabbar .spacer{flex:1;}
+
+  /* ---------- Legende / Filter ---------- */
+  .legend{
+    display:flex; flex-wrap:wrap; gap:8px; font-size:12px;
+    padding:10px 12px; margin-bottom:14px;
+    background:var(--white); border:1px solid var(--line); border-radius:8px;
+  }
+  .legend-chip{
+    display:flex; align-items:center; gap:6px; cursor:pointer;
+    border:1px solid transparent; border-radius:14px; padding:3px 9px;
+    background:none; font-family:var(--font-sans); font-size:12px; color:var(--ink-soft);
+  }
+  .legend-chip:hover{border-color:var(--line);}
+  .legend-chip[aria-pressed="false"]{opacity:.4;}
+  .legend-chip[aria-pressed="true"]{background:var(--paper-alt); border-color:var(--line); color:var(--ink);}
+  .legend .static{display:flex; align-items:center; gap:6px; padding:3px 9px; color:var(--ink-soft);}
+  .dot{width:8px; height:8px; border-radius:50%; display:inline-block; flex:none;}
+
+  /* ---------- Übersicht ---------- */
+  .overview{background:var(--white); border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .week-row{
+    display:block; width:100%; text-align:left; font:inherit; color:inherit;
+    background:none; border:none; border-bottom:1px solid var(--line);
+    padding:11px 16px; cursor:pointer;
+  }
+  .week-row:last-child{border-bottom:none;}
+  .week-row:hover{background:var(--forest-soft);}
+  .week-row:focus-visible{outline:2px solid var(--forest); outline-offset:-3px;}
+  .week-row.is-today{box-shadow:inset 4px 0 0 var(--forest);}
+  .week-row.is-holiday{background:var(--ochre-soft);}
+  .week-row.is-holiday:hover{background:#ecdcae;}
+  .week-row-top{display:flex; align-items:center; flex-wrap:wrap; row-gap:6px; gap:10px;}
+  .week-row.is-past{opacity:.55;}
+
+  .kw-badge{
+    font-family:var(--font-mono); font-weight:600; font-size:11.5px;
+    color:var(--forest); background:var(--forest-soft);
+    border:1px solid var(--line); border-radius:5px; padding:3px 7px;
+    min-width:44px; text-align:center; flex:none;
+  }
+  .schulwoche-badge{
+    font-family:var(--font-mono); font-weight:600; font-size:11.5px;
+    color:var(--rust); background:var(--rust-soft);
+    border:1px solid var(--line); border-radius:5px; padding:3px 7px;
+    min-width:24px; text-align:center; flex:none;
+  }
+  .schulwoche-badge.empty{visibility:hidden;}
+  .date-range{font-family:var(--font-mono); font-size:13px; min-width:118px; flex:none;}
+  .row-note{font-size:12px; color:var(--ink-soft); font-style:italic;}
+  .stamp{
+    display:inline-block; border:2px dashed var(--ochre); color:var(--ochre);
+    font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.08em;
+    font-weight:600; font-size:11.5px; padding:3px 10px; border-radius:4px;
+    background:rgba(176,128,30,.07); transform:rotate(-2deg); flex:none;
+  }
+  .today-tag{
+    font-family:var(--font-mono); font-size:9.5px; font-weight:600; letter-spacing:.06em;
+    background:var(--forest); color:var(--white); padding:2px 6px; border-radius:3px;
+    text-transform:uppercase; flex:none;
+  }
+  .row-right{margin-left:auto; display:flex; align-items:center; gap:8px; flex:none;}
+  .chevron{color:var(--line); font-size:16px;}
+
+  .entry-pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:11.5px; padding:3px 9px 3px 7px; border-radius:12px;
+    background:var(--white); border:1px solid var(--line); max-width:100%;
+  }
+  .pill-dot{width:6px; height:6px; border-radius:50%; flex:none;}
+  .pill-tag{font-family:var(--font-mono); font-size:9px; font-weight:600; color:var(--forest); letter-spacing:.03em;}
+  .entry-pill-more{font-size:11px; color:var(--ink-soft);}
+
+  /* ---------- Wochendetail ---------- */
+  .week-detail[hidden]{display:none;}
+  .week-detail{animation:zoomIn .2s ease;}
+  @keyframes zoomIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .back-btn{
+    font-family:var(--font-mono); font-size:12.5px; font-weight:600; color:var(--forest);
+    background:none; border:none; cursor:pointer; padding:0 0 14px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .back-btn:hover{text-decoration:underline;}
+  .week-detail-head{display:flex; align-items:baseline; gap:12px; margin-bottom:14px; flex-wrap:wrap;}
+  .week-detail-head h2{font-family:var(--font-serif); font-weight:600; font-size:23px; margin:0;}
+  .week-nav{margin-left:auto; display:flex; gap:6px;}
+
+  .week-card{
+    background:var(--forest-soft); border:1.5px solid var(--forest); border-radius:9px;
+    padding:13px; margin-bottom:14px; display:flex; flex-direction:column; gap:9px;
+  }
+  .week-card-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+  .week-card-title{font-family:var(--font-serif); font-weight:600; font-size:16px; color:var(--forest-deep);}
+  .week-card-sub{font-size:11.5px; color:var(--ink-soft); font-style:italic;}
+  .week-card > .btn{align-self:flex-start;}
+
+  .day-columns{display:grid; grid-template-columns:repeat(5,1fr); gap:12px;}
+  @media (max-width:820px){.day-columns{grid-template-columns:1fr;}}
+  .day-col{
+    background:var(--white); border:1px solid var(--line); border-radius:9px;
+    padding:11px; display:flex; flex-direction:column; gap:9px; min-height:170px;
+  }
+  .day-col.is-free{background:var(--ochre-soft); border-color:var(--ochre);}
+  .day-col.is-today{box-shadow:0 0 0 2px var(--forest);}
+  .day-head{
+    border-bottom:1px dashed var(--line); padding-bottom:8px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:6px; flex-wrap:wrap;
+  }
+  .day-head .weekday{
+    font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--ink-soft); display:block;
+  }
+  .day-head .daynum{font-family:var(--font-serif); font-size:20px; font-weight:600;}
+  .free-label{
+    font-family:var(--font-mono); font-size:10.5px; color:var(--ochre);
+    text-transform:uppercase; letter-spacing:.04em; text-align:right;
+  }
+  .day-flag{
+    font-family:var(--font-mono); font-size:10px; color:var(--ink-soft);
+    background:none; border:1px solid var(--line); border-radius:4px;
+    padding:2px 5px; cursor:pointer; white-space:nowrap;
+  }
+  .day-flag:hover{border-color:var(--ochre); color:var(--ochre);}
+
+  .entries-list{display:flex; flex-direction:column; gap:6px;}
+  .entries-list-inline{display:flex; flex-wrap:wrap; gap:7px;}
+  .entry-card{
+    background:var(--paper-alt); border:none; border-left:3px solid var(--gray);
+    border-radius:5px; padding:6px 8px; font-size:12.5px; font-family:inherit; color:inherit;
+    text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:2px; width:100%;
+  }
+  .entries-list-inline .entry-card{width:auto; max-width:100%;}
+  .entry-card:hover{background:#e2dbc8;}
+  .entry-card:focus-visible{outline:2px solid var(--forest);}
+  .entry-card.done{opacity:.5;}
+  .entry-card.done .title{text-decoration:line-through;}
+  .entry-card .time{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-soft);}
+  .entry-card .title{word-break:break-word;}
+  .entry-card .note-flag{font-size:10.5px; color:var(--ink-soft); font-style:italic; word-break:break-word;}
+  .empty-hint{font-size:12px; color:var(--ink-soft); font-style:italic;}
+  .add-entry{margin-top:auto;}
+  .add-entry .btn{
+    width:100%; border-style:dashed; color:var(--forest);
+    font-family:var(--font-mono); font-size:11.5px;
+  }
+
+  /* ---------- Dialog ---------- */
+  dialog{
+    border:1px solid var(--line); border-radius:10px; padding:0;
+    background:var(--white); color:var(--ink); max-width:440px; width:calc(100% - 32px);
+  }
+  dialog::backdrop{background:rgba(34,38,31,.45);}
+  .dlg-head{
+    font-family:var(--font-serif); font-size:19px; font-weight:600;
+    padding:16px 18px 10px; border-bottom:1px solid var(--line);
+  }
+  .dlg-body{padding:14px 18px; display:flex; flex-direction:column; gap:11px;}
+  .field{display:flex; flex-direction:column; gap:4px;}
+  .field label{
+    font-size:11.5px; font-family:var(--font-mono); color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+  .field input, .field select, .field textarea{
+    font-family:var(--font-sans); font-size:13.5px; padding:8px;
+    border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink);
+  }
+  .field textarea{resize:vertical; min-height:52px;}
+  .field-row{display:flex; gap:10px;}
+  .field-row .field{flex:1;}
+  .check{display:flex; align-items:center; gap:7px; font-size:13px;}
+  .dlg-foot{display:flex; gap:8px; padding:12px 18px 16px; border-top:1px solid var(--line); flex-wrap:wrap;}
+  .dlg-foot .spacer{flex:1;}
+  .dlg-error{color:var(--rust); font-size:12px;}
+
+  /* ---------- Toast / Banner ---------- */
+  .toast{
+    position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+    background:var(--forest-deep); color:var(--white); border-radius:8px;
+    padding:11px 14px; display:flex; align-items:center; gap:12px;
+    font-size:13px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:50; max-width:calc(100% - 32px);
+  }
+  .toast[hidden]{display:none;}
+  .toast button{
+    background:none; border:1px solid rgba(255,255,255,.55); color:var(--white);
+    border-radius:14px; padding:4px 10px; font-size:12px; font-weight:600; cursor:pointer;
+    font-family:var(--font-sans); white-space:nowrap;
+  }
+  .banner{
+    background:var(--rust-soft); border:1px solid var(--rust); color:var(--rust);
+    border-radius:8px; padding:10px 13px; font-size:12.5px; margin-bottom:14px;
+  }
+  .banner[hidden]{display:none;}
+
+  .footer-note{margin-top:22px; font-size:11.5px; color:var(--ink-soft); line-height:1.6;}
+  .footer-note b{color:var(--ink);}
+  kbd{
+    font-family:var(--font-mono); font-size:10.5px; border:1px solid var(--line);
+    border-bottom-width:2px; border-radius:4px; padding:1px 4px; background:var(--white);
+  }
+
+  /* ---------- Druckansicht ---------- */
+  @media print{
+    body{background:#fff;}
+    .app{max-width:none; padding:0;}
+    .toolbar, .tabbar, .legend, .add-entry, .back-btn, .week-nav,
+    .day-flag, .toast, .banner, .chevron{display:none !important;}
+    .week-row{break-inside:avoid; opacity:1 !important;}
+    .day-col{min-height:0; break-inside:avoid;}
+    .overview{border-color:#999;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-badge" id="blBadge">STMK</span>
+      <h1 id="yearTitle">Schuljahr</h1>
+    </div>
+    <div class="status-line" id="statusLine">wird geladen …</div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <div class="toolbar">
+    <span class="hint" id="countHint"></span>
+    <span class="spacer"></span>
+    <button class="btn btn-mono" id="printBtn" title="Aktuelle Ansicht drucken">Drucken</button>
+    <button class="btn btn-mono" id="icsBtn" title="Als Kalenderdatei exportieren (z. B. für Outlook)">.ics</button>
+    <button class="btn btn-mono" id="exportBtn" title="Sicherung aller Einträge als Datei">Backup</button>
+    <button class="btn btn-mono" id="importBtn" title="Sicherung einlesen">Import</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+
+  <div class="tabbar" role="tablist" aria-label="Semester">
+    <button class="tab" role="tab" aria-selected="true" data-sem="1">1. Semester</button>
+    <button class="tab" role="tab" aria-selected="false" data-sem="2">2. Semester</button>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-mono" id="todayBtn">Heutige Woche</button>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div id="overviewWrap">
+    <div class="overview" id="overview"></div>
+  </div>
+
+  <section class="week-detail" id="weekDetail" hidden>
+    <button class="back-btn" id="backBtn">&laquo; Zur Semesterübersicht</button>
+    <div class="week-detail-head">
+      <h2 id="weekTitle"></h2>
+      <span class="kw-badge" id="weekKwBadge"></span>
+      <span class="schulwoche-badge" id="weekSchulwocheBadge"></span>
+      <span class="week-nav">
+        <button class="btn btn-mono" id="prevWeekBtn" title="Vorige Woche">&laquo;</button>
+        <button class="btn btn-mono" id="nextWeekBtn" title="Nächste Woche">&raquo;</button>
+      </span>
+    </div>
+
+    <div class="week-card">
+      <div class="week-card-head">
+        <span class="week-card-title">Ganze Woche</span>
+        <span class="week-card-sub">nicht an einen bestimmten Tag gebunden – z.&nbsp;B. „Korrekturen fertig machen“</span>
+      </div>
+      <div class="entries-list-inline" id="weekEntriesList"></div>
+      <button class="btn btn-mono" id="weekAddBtn">+ Eintrag für die ganze Woche</button>
+    </div>
+
+    <div class="day-columns" id="dayColumns"></div>
+  </section>
+
+  <p class="footer-note" id="footerNote"></p>
+</div>
+
+<dialog id="entryDialog">
+  <form id="entryForm">
+    <div class="dlg-head" id="dlgTitle">Eintrag</div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="fTitle">Titel</label>
+        <input type="text" id="fTitle" maxlength="120" required placeholder="z. B. Schularbeit 3B">
+      </div>
+      <div class="field">
+        <label for="fCat">Kategorie</label>
+        <select id="fCat"></select>
+      </div>
+      <div class="field">
+        <label for="fWhen">Termin</label>
+        <select id="fWhen"></select>
+      </div>
+      <label class="check"><input type="checkbox" id="fAllDay" checked> ohne Uhrzeit</label>
+      <div class="field-row" id="timeRow" hidden>
+        <div class="field">
+          <label for="fStart">von</label>
+          <input type="time" id="fStart" step="300">
+        </div>
+        <div class="field">
+          <label for="fEnd">bis</label>
+          <input type="time" id="fEnd" step="300">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fNote">Notiz</label>
+        <textarea id="fNote" maxlength="1000" placeholder="optional"></textarea>
+      </div>
+      <label class="check" id="doneWrap" hidden><input type="checkbox" id="fDone"> erledigt</label>
+      <div class="dlg-error" id="dlgError"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn btn-danger" id="dlgDelete" hidden>Löschen</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn" id="dlgCancel">Abbrechen</button>
+      <button type="submit" class="btn btn-primary">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden>
+  <span id="toastText"></span>
+  <button id="toastAction" type="button">Rückgängig</button>
+</div>
+
+<!-- ============================================================
+     TEIL 1 – Logik (Datum, Datenhaltung, Export). Kein DOM-Zugriff.
+     ============================================================ -->
+<script>
+window.SP = window.SP || {};
+
+/* Einstellungen ------------------------------------------------ */
+window.SP.CONFIG = {
+  schoolYearStart: 2026,   // Kalenderjahr des Schulbeginns: 2026 = Schuljahr 2026/27
+  bundesland: 'ST',        // B, K, N, O, S, ST, T, V, W
+};
+
+/* ============================================================
+   Datums- und Schuljahreslogik
+   ------------------------------------------------------------
+   Hier wird bewusst NIE toISOString() verwendet: das rechnet auf
+   UTC um und verschiebt in Österreich (UTC+1/+2) jedes Datum um
+   einen Tag nach hinten. Genau das war der Hauptfehler der
+   Vorversion (Feiertage landeten auf dem falschen Wochentag).
+   ============================================================ */
+(function (SP) {
+  'use strict';
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  /** Date -> 'YYYY-MM-DD', lokale Zeit */
+  function fmt(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  /** 'YYYY-MM-DD' -> Date (lokale Mitternacht) */
+  function parseISO(s) { var p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+
+  function addDays(s, n) { var d = parseISO(s); d.setDate(d.getDate() + n); return fmt(d); }
+  function diffDays(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+
+  /** 0 = Montag … 6 = Sonntag */
+  function weekdayIndex(s) { return (parseISO(s).getDay() + 6) % 7; }
+  function mondayOf(s) { return addDays(s, -weekdayIndex(s)); }
+
+  /** ISO-8601-Kalenderwoche */
+  function isoWeek(s) {
+    var t = parseISO(s);
+    t.setDate(t.getDate() - ((t.getDay() + 6) % 7) + 3);          // Donnerstag dieser Woche
+    var first = new Date(t.getFullYear(), 0, 4);
+    first.setDate(first.getDate() - ((first.getDay() + 6) % 7) + 3);
+    return 1 + Math.round((t - first) / (7 * 86400000));
+  }
+
+  function today() { return fmt(new Date()); }
+
+  /** Ostersonntag, gregorianisch (Meeus/Jones/Butcher) */
+  function easterSunday(year) {
+    var a = year % 19, b = Math.floor(year / 100), c = year % 100,
+      d = Math.floor(b / 4), e = b % 4,
+      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+      h = (19 * a + b - d - g + 15) % 30,
+      i = Math.floor(c / 4), k = c % 4,
+      l = (32 + 2 * e + 2 * i - h - k) % 7,
+      m = Math.floor((a + 11 * h + 22 * l) / 451),
+      month = Math.floor((h + l - 7 * m + 114) / 31),
+      day = ((h + l - 7 * m + 114) % 31) + 1;
+    return fmt(new Date(year, month - 1, day));
+  }
+
+  /** n-ter Wochentag eines Monats (weekday: 0=Mo … 6=So) */
+  function nthWeekday(year, month, weekday, n) {
+    var first = year + '-' + pad(month) + '-01';
+    return addDays(first, ((weekday - weekdayIndex(first) + 7) % 7) + (n - 1) * 7);
+  }
+  /** letzter Wochentag eines Monats */
+  function lastWeekday(year, month, weekday) {
+    var last = fmt(new Date(year, month, 0));
+    return addDays(last, -((weekdayIndex(last) - weekday + 7) % 7));
+  }
+
+  var BUNDESLAENDER = {
+    B: 'Burgenland', K: 'Kärnten', N: 'Niederösterreich', O: 'Oberösterreich',
+    S: 'Salzburg', ST: 'Steiermark', T: 'Tirol', V: 'Vorarlberg', W: 'Wien'
+  };
+  // Schulbeginn: Wien/NÖ/Burgenland 1. Montag im September, sonst 2. Montag
+  var EARLY_START = ['W', 'N', 'B'];
+  // Hauptferien: Wien/NÖ/Burgenland ab letztem Samstag im Juni, sonst ab 1. Samstag im Juli
+  var EARLY_SUMMER = ['W', 'N', 'B'];
+  // Semesterferien: Wien/NÖ Woche ab 1. Montag im Februar, sonst ab 2. Montag
+  var EARLY_SEMESTER = ['W', 'N'];
+  // Abweichungen einzelner Länder per Verordnung. 2027 haben Vorarlberg,
+  // Salzburg und Tirol die Semesterferien in die 3. Februarwoche verlegt.
+  var SEMESTER_OVERRIDES = { 2027: { V: 3, S: 3, T: 3 } };
+
+  /** Alle Termine eines Schuljahres aus den Regeln des Schulzeitgesetzes */
+  function buildSchoolYear(startYear, bl) {
+    var y1 = Number(startYear), y2 = y1 + 1;
+    var land = BUNDESLAENDER[bl] ? bl : 'ST';
+
+    var schoolStart = nthWeekday(y1, 9, 0, EARLY_START.indexOf(land) >= 0 ? 1 : 2);
+    var summerStart = EARLY_SUMMER.indexOf(land) >= 0
+      ? lastWeekday(y2, 6, 5)
+      : nthWeekday(y2, 7, 5, 1);
+    var lastSchoolDay = addDays(summerStart, -1);
+    var easter = easterSunday(y2);
+
+    var nth = EARLY_SEMESTER.indexOf(land) >= 0 ? 1 : 2;
+    if (SEMESTER_OVERRIDES[y2] && SEMESTER_OVERRIDES[y2][land]) nth = SEMESTER_OVERRIDES[y2][land];
+    var semesterFerien = nthWeekday(y2, 2, 0, nth);
+
+    var ferien = [
+      { name: 'Herbstferien',     start: y1 + '-10-27',        end: y1 + '-10-31' },
+      { name: 'Weihnachtsferien', start: y1 + '-12-24',        end: y2 + '-01-06' },
+      { name: 'Semesterferien',   start: semesterFerien,       end: addDays(semesterFerien, 5) },
+      { name: 'Osterferien',      start: addDays(easter, -8),  end: addDays(easter, 1) },
+      { name: 'Pfingstferien',    start: addDays(easter, 48),  end: addDays(easter, 50) }
+    ];
+
+    var feiertage = [
+      { name: 'Nationalfeiertag',    date: y1 + '-10-26' },
+      { name: 'Allerheiligen',       date: y1 + '-11-01' },
+      { name: 'Mariä Empfängnis',    date: y1 + '-12-08' },
+      { name: 'Christtag',           date: y1 + '-12-25' },
+      { name: 'Stefanitag',          date: y1 + '-12-26' },
+      { name: 'Neujahr',             date: y2 + '-01-01' },
+      { name: 'Heilige Drei Könige', date: y2 + '-01-06' },
+      { name: 'Ostermontag',         date: addDays(easter, 1) },
+      { name: 'Staatsfeiertag',      date: y2 + '-05-01' },
+      { name: 'Christi Himmelfahrt', date: addDays(easter, 39) },
+      { name: 'Pfingstmontag',       date: addDays(easter, 50) },
+      { name: 'Fronleichnam',        date: addDays(easter, 60) }
+    ].filter(function (f) { return f.date >= schoolStart && f.date <= lastSchoolDay; });
+
+    return {
+      label: y1 + '/' + String(y2).slice(2),
+      bundesland: land,
+      bundeslandName: BUNDESLAENDER[land],
+      schoolStart: schoolStart,
+      lastSchoolDay: lastSchoolDay,
+      summerStart: summerStart,
+      semester2Start: addDays(semesterFerien, 7),     // Montag nach den Semesterferien
+      semesterFerienStart: semesterFerien,
+      ferien: ferien,
+      feiertage: feiertage
+    };
+  }
+
+  /** Wochenliste Mo–Fr. customFree: {'YYYY-MM-DD': 'Bezeichnung'} */
+  function buildWeeks(year, customFree) {
+    customFree = customFree || {};
+
+    function freeReason(ds) {
+      var f = year.feiertage.filter(function (x) { return x.date === ds; })[0];
+      if (f) return { name: f.name, kind: 'feiertag' };
+      var v = year.ferien.filter(function (x) { return ds >= x.start && ds <= x.end; })[0];
+      if (v) return { name: v.name, kind: 'ferien' };
+      if (customFree[ds]) return { name: customFree[ds], kind: 'autonom' };
+      return null;
+    }
+
+    var weeks = [], monday = mondayOf(year.schoolStart), counter = 0;
+    while (monday <= year.lastSchoolDay) {
+      var days = [];
+      for (var i = 0; i < 5; i++) {
+        var ds = addDays(monday, i);
+        var free = freeReason(ds);
+        days.push({
+          date: ds,
+          free: free ? free.name : null,
+          freeKind: free ? free.kind : null,
+          inSchoolYear: ds >= year.schoolStart && ds <= year.lastSchoolDay
+        });
+      }
+      var teaching = days.filter(function (d) { return !d.free && d.inSchoolYear; });
+      var allFree = teaching.length === 0;
+      if (!allFree) counter++;
+
+      weeks.push({
+        monday: monday,
+        friday: days[4].date,
+        kw: isoWeek(monday),
+        schoolWeek: allFree ? null : counter,
+        days: days,
+        allFree: allFree,
+        freeNames: days.map(function (d) { return d.free; }).filter(Boolean)
+          .filter(function (n, i, arr) { return arr.indexOf(n) === i; }),
+        semester: monday < year.semester2Start ? 1 : 2
+      });
+      monday = addDays(monday, 7);
+    }
+    return weeks;
+  }
+
+  var MONTH_SHORT = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  var WEEKDAY_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  var WEEKDAY_SHORT = ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'];
+
+  function ddmm(s) { var d = parseISO(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.'; }
+  function ddMon(s) { var d = parseISO(s); return d.getDate() + '. ' + MONTH_SHORT[d.getMonth()]; }
+  function ddMonYear(s) { return ddMon(s) + ' ' + parseISO(s).getFullYear(); }
+
+  SP.dates = {
+    pad: pad, fmt: fmt, parseISO: parseISO, addDays: addDays, diffDays: diffDays,
+    weekdayIndex: weekdayIndex, mondayOf: mondayOf, isoWeek: isoWeek, today: today,
+    easterSunday: easterSunday, nthWeekday: nthWeekday, lastWeekday: lastWeekday,
+    buildSchoolYear: buildSchoolYear, buildWeeks: buildWeeks,
+    BUNDESLAENDER: BUNDESLAENDER, MONTH_SHORT: MONTH_SHORT,
+    WEEKDAY_LONG: WEEKDAY_LONG, WEEKDAY_SHORT: WEEKDAY_SHORT,
+    ddmm: ddmm, ddMon: ddMon, ddMonYear: ddMonYear
+  };
+})(window.SP);
+
+/* ============================================================
+   Datenhaltung
+   ------------------------------------------------------------
+   - localStorage statt window.storage (das gab es nur in der
+     Claude-Umgebung; außerhalb war nach dem Reload alles weg).
+   - Fehler beim Speichern werden nach außen gemeldet, nicht
+     mehr still verschluckt.
+   - Flaches Eintrags-Objekt (id -> Eintrag) statt Arrays pro
+     Datum: Bearbeiten, Verschieben und Undo werden dadurch trivial.
+   ============================================================ */
+(function (SP) {
+  'use strict';
+
+  var KEY = 'schulplaner-v2';
+  var LEGACY_KEYS = ['school-year-entries-2026-27'];
+
+  var CATEGORIES = {
+    pruefung:      { label: 'Prüfung / Schularbeit',     color: 'var(--rust)' },
+    besprechung:   { label: 'Besprechung / Elternabend', color: 'var(--slate)' },
+    abgabe:        { label: 'Abgabe / Frist',            color: 'var(--plum)' },
+    veranstaltung: { label: 'Veranstaltung / Ausflug',   color: 'var(--moss)' },
+    sonstiges:     { label: 'Sonstiges',                 color: 'var(--gray)' }
+  };
+
+  function emptyData() { return { version: 2, entries: {}, customFree: {} }; }
+
+  var data = emptyData();
+  var listeners = [];
+  var lastError = null;
+  var available = true;
+
+  function newId() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  function normalize(e) {
+    var kind = e.kind === 'week' ? 'week' : 'day';
+    var start = e.start || null;
+    return {
+      id: e.id || newId(),
+      kind: kind,
+      date: kind === 'week' ? null : (e.date || null),
+      weekMonday: kind === 'week' ? (e.weekMonday || null) : null,
+      title: String(e.title || '').trim(),
+      cat: CATEGORIES[e.cat] ? e.cat : 'sonstiges',
+      start: kind === 'week' ? null : start,
+      end: kind === 'week' ? null : ((start && e.end) || null),
+      note: String(e.note || ''),
+      done: !!e.done,
+      updatedAt: e.updatedAt || Date.now()
+    };
+  }
+
+  function read(key) {
+    try { return localStorage.getItem(key); }
+    catch (err) { available = false; lastError = 'Kein Zugriff auf den Browser-Speicher – Einträge können nicht gespeichert werden. Nutze „Backup“, um Daten zu sichern.'; return null; }
+  }
+
+  function load() {
+    var raw = read(KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        data = { version: 2, entries: parsed.entries || {}, customFree: parsed.customFree || {} };
+        Object.keys(data.entries).forEach(function (id) {
+          data.entries[id] = normalize(Object.assign({}, data.entries[id], { id: id }));
+        });
+        return;
+      } catch (err) { lastError = 'Gespeicherte Daten waren beschädigt und konnten nicht geladen werden.'; }
+    }
+    migrateLegacy();
+  }
+
+  /** Altes Format { days:{…}, weeks:{…} } übernehmen, falls vorhanden. */
+  function migrateLegacy() {
+    for (var i = 0; i < LEGACY_KEYS.length; i++) {
+      var raw = read(LEGACY_KEYS[i]);
+      if (!raw) continue;
+      try {
+        importLegacyShape(JSON.parse(raw));
+        save();
+        return true;
+      } catch (err) { /* ignorieren */ }
+    }
+    return false;
+  }
+
+  function importLegacyShape(old) {
+    var days = old.days || {}, weeks = old.weeks || {};
+    if (!old.days && !old.weeks) days = old || {};
+    Object.keys(days).forEach(function (date) {
+      (days[date] || []).forEach(function (e) {
+        var n = normalize({ kind: 'day', date: date, title: e.title, cat: e.cat });
+        data.entries[n.id] = n;
+      });
+    });
+    Object.keys(weeks).forEach(function (monday) {
+      (weeks[monday] || []).forEach(function (e) {
+        var n = normalize({ kind: 'week', weekMonday: monday, title: e.title, cat: e.cat });
+        data.entries[n.id] = n;
+      });
+    });
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      if (available) lastError = null;
+    } catch (err) {
+      lastError = err && err.name === 'QuotaExceededError'
+        ? 'Speichern fehlgeschlagen: Browser-Speicher ist voll.'
+        : 'Speichern fehlgeschlagen – bitte über „Backup“ sichern.';
+    }
+    listeners.forEach(function (fn) { try { fn(); } catch (err) { console.error(err); } });
+    return !lastError;
+  }
+
+  function onChange(fn) { listeners.push(fn); }
+
+  function add(fields) { var e = normalize(fields); data.entries[e.id] = e; save(); return e; }
+
+  function update(id, patch) {
+    if (!data.entries[id]) return null;
+    var e = normalize(Object.assign({}, data.entries[id], patch, { id: id, updatedAt: Date.now() }));
+    data.entries[id] = e;
+    save();
+    return e;
+  }
+
+  function remove(id) {
+    var e = data.entries[id];
+    if (!e) return null;
+    delete data.entries[id];
+    save();
+    return e;
+  }
+
+  function restore(entry) { var e = normalize(entry); data.entries[e.id] = e; save(); return e; }
+
+  function all() { return Object.keys(data.entries).map(function (k) { return data.entries[k]; }); }
+  function get(id) { return data.entries[id] || null; }
+
+  function sortEntries(list) {
+    return list.sort(function (a, b) {
+      return String(a.start || '').localeCompare(String(b.start || '')) || (a.updatedAt - b.updatedAt);
+    });
+  }
+  function forDate(date) {
+    return sortEntries(all().filter(function (e) { return e.kind === 'day' && e.date === date; }));
+  }
+  function forWeekOnly(monday) {
+    return sortEntries(all().filter(function (e) { return e.kind === 'week' && e.weekMonday === monday; }));
+  }
+
+  function setCustomFree(date, label) {
+    if (label) data.customFree[date] = label; else delete data.customFree[date];
+    save();
+  }
+
+  function exportJSON() {
+    return JSON.stringify({
+      app: 'schulplaner', version: 2,
+      exportedAt: new Date().toString(),
+      entries: data.entries, customFree: data.customFree
+    }, null, 2);
+  }
+
+  /** Import: ergänzt den Bestand. Versteht auch das alte Format. */
+  function importJSON(text) {
+    var parsed = JSON.parse(text);
+    if (parsed.entries) {
+      Object.keys(parsed.entries).forEach(function (id) {
+        var n = normalize(Object.assign({}, parsed.entries[id], { id: id }));
+        data.entries[n.id] = n;
+      });
+      if (parsed.customFree) Object.assign(data.customFree, parsed.customFree);
+    } else {
+      importLegacyShape(parsed);
+    }
+    save();
+    return all().length;
+  }
+
+  SP.store = {
+    CATEGORIES: CATEGORIES,
+    load: load, save: save, onChange: onChange,
+    add: add, update: update, remove: remove, restore: restore,
+    get: get, all: all, forDate: forDate, forWeekOnly: forWeekOnly,
+    customFree: function () { return data.customFree; }, setCustomFree: setCustomFree,
+    exportJSON: exportJSON, importJSON: importJSON,
+    lastError: function () { return lastError; },
+    normalize: normalize
+  };
+})(window.SP);
+
+/* ============================================================
+   ICS-Export: einmaliger Import in Outlook, Google Kalender, …
+   Stabile UIDs -> ein erneuter Import aktualisiert die Termine
+   statt sie zu verdoppeln.
+   ============================================================ */
+(function (SP) {
+  'use strict';
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function dOnly(s) { return s.replace(/-/g, ''); }
+  function stamp() {
+    var d = new Date(), p = SP.dates.pad;
+    return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' +
+      p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + 'Z';
+  }
+  /** Zeilen auf 75 Oktette falten (RFC 5545) */
+  function fold(line) {
+    if (line.length <= 73) return line;
+    var out = [line.slice(0, 73)], rest = line.slice(73);
+    while (rest.length) { out.push(' ' + rest.slice(0, 72)); rest = rest.slice(72); }
+    return out.join('\r\n');
+  }
+
+  function build(year) {
+    var D = SP.dates, now = stamp();
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0',
+      'PRODID:-//Schulplaner//' + esc(year.bundeslandName) + ' ' + year.label + '//DE',
+      'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'X-WR-CALNAME:' + esc('Schulplaner ' + year.label),
+      'X-WR-TIMEZONE:Europe/Vienna'
+    ];
+
+    SP.store.all().forEach(function (e) {
+      if (!e.title) return;
+      var cat = SP.store.CATEGORIES[e.cat] || SP.store.CATEGORIES.sonstiges;
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:' + e.id + '@schulplaner');
+      lines.push('DTSTAMP:' + now);
+      if (e.kind === 'week') {
+        lines.push('DTSTART;VALUE=DATE:' + dOnly(e.weekMonday));
+        lines.push('DTEND;VALUE=DATE:' + dOnly(D.addDays(e.weekMonday, 5)));   // Ende ist exklusiv
+      } else if (!e.start) {
+        lines.push('DTSTART;VALUE=DATE:' + dOnly(e.date));
+        lines.push('DTEND;VALUE=DATE:' + dOnly(D.addDays(e.date, 1)));
+      } else {
+        var end = (e.end && e.end > e.start) ? e.end : e.start;
+        lines.push('DTSTART;TZID=Europe/Vienna:' + dOnly(e.date) + 'T' + e.start.replace(':', '') + '00');
+        lines.push('DTEND;TZID=Europe/Vienna:' + dOnly(e.date) + 'T' + end.replace(':', '') + '00');
+      }
+      lines.push('SUMMARY:' + esc((e.done ? '[erledigt] ' : '') + e.title));
+      if (e.note) lines.push('DESCRIPTION:' + esc(e.note));
+      lines.push('CATEGORIES:' + esc(cat.label));
+      lines.push('TRANSP:TRANSPARENT');
+      lines.push('END:VEVENT');
+    });
+
+    lines.push('END:VCALENDAR');
+    return lines.map(fold).join('\r\n') + '\r\n';
+  }
+
+  SP.ics = { build: build };
+})(window.SP);
+</script>
+
+<!-- ============================================================
+     TEIL 2 – Oberfläche
+     ============================================================ -->
+<script>
+(function (SP) {
+  'use strict';
+
+  var D = SP.dates, store = SP.store, CATS = store.CATEGORIES;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var year, weeks, todayStr, activeSemester = 1, openMonday = null;
+  var activeCats = Object.keys(CATS).slice();     // Filter: welche Kategorien werden gezeigt
+  var editingId = null, toastTimer = null;
+
+  /* ================= Start ================= */
+
+  function init() {
+    store.load();
+    todayStr = D.today();
+    year = D.buildSchoolYear(SP.CONFIG.schoolYearStart, SP.CONFIG.bundesland);
+    weeks = D.buildWeeks(year, store.customFree());
+
+    var parts = year.label.split('/');
+    $('yearTitle').innerHTML = 'Schuljahr ' + parts[0] + '<span class="slash">/</span>' + parts[1];
+    $('blBadge').textContent = year.bundesland === 'ST' ? 'STMK' : year.bundesland;
+    $('blBadge').title = year.bundeslandName;
+    document.title = 'Schulplaner – Schuljahr ' + year.label;
+
+    renderLegend();
+    renderFooter();
+
+    var todayWeek = weekOf(todayStr);
+    activeSemester = todayWeek ? todayWeek.semester : 1;
+    if (!todayWeek) {
+      $('todayBtn').disabled = true;
+      $('todayBtn').title = 'Heute liegt außerhalb des Schuljahres';
+    }
+
+    wireEvents();
+    store.onChange(renderAll);
+    applyHash();
+  }
+
+  function weekOf(dateStr) {
+    return weeks.filter(function (w) { return dateStr >= w.monday && dateStr <= w.friday; })[0] || null;
+  }
+
+  function wireEvents() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.addEventListener('click', function () {
+        activeSemester = Number(t.dataset.sem);
+        closeWeek();
+      });
+    });
+    $('todayBtn').addEventListener('click', function () {
+      var w = weekOf(todayStr);
+      if (w) openWeek(w.monday);
+    });
+    $('backBtn').addEventListener('click', closeWeek);
+    $('prevWeekBtn').addEventListener('click', function () { stepWeek(-1); });
+    $('nextWeekBtn').addEventListener('click', function () { stepWeek(1); });
+    $('weekAddBtn').addEventListener('click', function () {
+      openDialog({ kind: 'week', weekMonday: openMonday });
+    });
+
+    $('printBtn').addEventListener('click', function () { window.print(); });
+    $('icsBtn').addEventListener('click', downloadIcs);
+    $('exportBtn').addEventListener('click', exportBackup);
+    $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+    $('importFile').addEventListener('change', importBackup);
+
+    window.addEventListener('hashchange', applyHash);
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('weekDetail').hidden && !$('entryDialog').open) closeWeek();
+      if (!$('entryDialog').open && !$('weekDetail').hidden) {
+        if (ev.key === 'ArrowLeft' && !ev.metaKey && !ev.ctrlKey) stepWeek(-1);
+        if (ev.key === 'ArrowRight' && !ev.metaKey && !ev.ctrlKey) stepWeek(1);
+      }
+    });
+    wireDialog();
+  }
+
+  /* ================= Navigation über den URL-Hash =================
+     Damit funktionieren Reload, Zurück-Button und Lesezeichen. */
+
+  function applyHash() {
+    var m = /^#w=(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+    if (m && weeks.filter(function (w) { return w.monday === m[1]; }).length) {
+      openMonday = m[1];
+      activeSemester = weeks.filter(function (w) { return w.monday === m[1]; })[0].semester;
+    } else {
+      var s = /^#s=([12])$/.exec(location.hash);
+      if (s) activeSemester = Number(s[1]);
+      openMonday = null;
+    }
+    renderAll();
+  }
+  function navigate(hash) {
+    if (location.hash === '#' + hash) applyHash();
+    else location.hash = hash;
+  }
+  function openWeek(monday) {
+    navigate('w=' + monday);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function closeWeek() { navigate('s=' + activeSemester); }
+  function stepWeek(delta) {
+    var i = -1;
+    weeks.forEach(function (w, idx) { if (w.monday === openMonday) i = idx; });
+    var next = weeks[i + delta];
+    if (next) openWeek(next.monday);
+  }
+
+  /* ================= Rendering ================= */
+
+  function renderAll() {
+    weeks = D.buildWeeks(year, store.customFree());
+    renderStatus();
+    renderCount();
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.setAttribute('aria-selected', String(Number(t.dataset.sem) === activeSemester));
+    });
+
+    if (openMonday) {
+      $('overviewWrap').hidden = true;
+      $('weekDetail').hidden = false;
+      renderWeekDetail(weekByMonday(openMonday));
+    } else {
+      $('weekDetail').hidden = true;
+      $('overviewWrap').hidden = false;
+      renderOverview();
+    }
+    var err = store.lastError();
+    if (err) showBanner(err); else hideBanner();
+  }
+
+  function weekByMonday(monday) {
+    return weeks.filter(function (w) { return w.monday === monday; })[0] || null;
+  }
+
+  function renderLegend() {
+    var el = $('legend');
+    el.innerHTML = '';
+    Object.keys(CATS).forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'legend-chip';
+      b.setAttribute('aria-pressed', 'true');
+      b.title = 'Kategorie ein-/ausblenden';
+      b.innerHTML = '<span class="dot" style="background:' + CATS[k].color + '"></span>';
+      b.appendChild(document.createTextNode(CATS[k].label));
+      b.addEventListener('click', function () {
+        var on = activeCats.indexOf(k) >= 0;
+        activeCats = on ? activeCats.filter(function (x) { return x !== k; }) : activeCats.concat([k]);
+        b.setAttribute('aria-pressed', String(!on));
+        renderAll();
+      });
+      el.appendChild(b);
+    });
+    var s = document.createElement('span');
+    s.className = 'static';
+    s.innerHTML = '<span class="dot" style="background:var(--ochre)"></span>';
+    s.appendChild(document.createTextNode('Ferien / frei'));
+    el.appendChild(s);
+  }
+
+  function renderFooter() {
+    var sem = year.ferien.filter(function (f) { return f.name === 'Semesterferien'; })[0];
+    $('footerNote').innerHTML =
+      'Ferien und Feiertage werden aus den Regeln des Schulzeitgesetzes für <b>' + year.bundeslandName +
+      '</b> berechnet: Schulbeginn ' + D.ddMonYear(year.schoolStart) +
+      ', Semesterferien ' + D.ddmm(sem.start) + '–' + D.ddMonYear(sem.end) +
+      ', letzter Schultag ' + D.ddMonYear(year.lastSchoolDay) + '. ' +
+      'Schulautonome freie Tage sind standortabhängig – du kannst sie in der Wochenansicht ' +
+      'über „frei?“ selbst markieren. Deine Einträge liegen nur in diesem Browser: ' +
+      'bitte gelegentlich <b>Backup</b> drücken. Tastatur: <kbd>Esc</kbd> zurück zur Übersicht, ' +
+      '<kbd>Pfeil links</kbd>/<kbd>Pfeil rechts</kbd> Woche wechseln.';
+  }
+
+  function renderStatus() {
+    var el = $('statusLine');
+    if (todayStr < year.schoolStart) {
+      el.innerHTML = 'Schulbeginn in <b>' + D.diffDays(todayStr, year.schoolStart) + ' Tagen</b> · ' +
+        D.WEEKDAY_LONG[D.weekdayIndex(year.schoolStart)] + ', ' + D.ddMonYear(year.schoolStart);
+      return;
+    }
+    if (todayStr > year.lastSchoolDay) {
+      el.innerHTML = 'Schuljahr ' + year.label + ' ist <b>beendet</b>';
+      return;
+    }
+    var w = weekOf(todayStr);
+    var day = w ? w.days.filter(function (d) { return d.date === todayStr; })[0] : null;
+    if (day && day.free) {
+      el.innerHTML = 'Heute: <b>' + day.free + '</b> (frei)';
+    } else if (day) {
+      el.innerHTML = 'Heute: <b>' + D.WEEKDAY_LONG[D.weekdayIndex(todayStr)] + '</b>, ' +
+        D.ddMon(todayStr) + ' · KW ' + w.kw + (w.schoolWeek ? ' · ' + w.schoolWeek + '. Schulwoche' : '');
+    } else {
+      el.innerHTML = 'Wochenende · KW ' + D.isoWeek(todayStr);
+    }
+  }
+
+  function renderCount() {
+    var list = store.all();
+    var open = list.filter(function (e) { return !e.done; }).length;
+    $('countHint').textContent = list.length
+      ? list.length + ' Einträge · ' + open + ' offen'
+      : 'Noch keine Einträge – Woche anklicken und „+ Eintrag“ drücken.';
+  }
+
+  function visible(entry) { return activeCats.indexOf(entry.cat) >= 0; }
+
+  function renderOverview() {
+    var el = $('overview');
+    el.innerHTML = '';
+    weeks.filter(function (w) { return w.semester === activeSemester; }).forEach(function (week) {
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'week-row';
+      var isTodayWeek = todayStr >= week.monday && todayStr <= week.friday;
+      if (isTodayWeek) row.classList.add('is-today');
+      if (week.allFree) row.classList.add('is-holiday');
+      if (week.friday < todayStr) row.classList.add('is-past');
+
+      var top = document.createElement('div');
+      top.className = 'week-row-top';
+      top.appendChild(el_('span', 'kw-badge', 'KW ' + week.kw));
+
+      var sw = el_('span', 'schulwoche-badge', week.schoolWeek || '–');
+      if (!week.schoolWeek) sw.classList.add('empty');
+      else sw.title = week.schoolWeek + '. Schulwoche';
+      top.appendChild(sw);
+
+      top.appendChild(el_('span', 'date-range', D.ddmm(week.monday) + '–' + D.ddmm(week.friday)));
+
+      if (week.allFree) top.appendChild(el_('span', 'stamp', week.freeNames[0] || 'frei'));
+      else if (week.freeNames.length) top.appendChild(el_('span', 'row-note', week.freeNames.join(', ')));
+
+      var pills = [];
+      store.forWeekOnly(week.monday).forEach(function (e) {
+        if (visible(e)) pills.push({ e: e, tag: null });
+      });
+      week.days.forEach(function (d, i) {
+        store.forDate(d.date).forEach(function (e) {
+          if (visible(e)) pills.push({ e: e, tag: D.WEEKDAY_SHORT[i] });
+        });
+      });
+      pills.slice(0, 4).forEach(function (p) { top.appendChild(pill(p.e, p.tag)); });
+      if (pills.length > 4) top.appendChild(el_('span', 'entry-pill-more', '+' + (pills.length - 4) + ' mehr'));
+
+      var right = el_('span', 'row-right', '');
+      if (isTodayWeek) right.appendChild(el_('span', 'today-tag', 'Heute'));
+      right.appendChild(el_('span', 'chevron', '›'));
+      top.appendChild(right);
+
+      row.appendChild(top);
+      row.addEventListener('click', function () { openWeek(week.monday); });
+      el.appendChild(row);
+    });
+  }
+
+  function el_(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== '') e.textContent = text;
+    return e;
+  }
+
+  function pill(entry, tag) {
+    var p = el_('span', 'entry-pill', '');
+    var dot = el_('span', 'pill-dot', '');
+    dot.style.background = (CATS[entry.cat] || CATS.sonstiges).color;
+    p.appendChild(dot);
+    if (tag) p.appendChild(el_('span', 'pill-tag', tag));
+    if (entry.start) p.appendChild(el_('span', 'pill-tag', entry.start));
+    p.appendChild(document.createTextNode(entry.title));
+    if (entry.done) p.style.opacity = '.5';
+    return p;
+  }
+
+  function renderWeekDetail(week) {
+    if (!week) { closeWeek(); return; }
+    $('weekTitle').textContent = D.ddMon(week.monday) + ' – ' + D.ddMonYear(week.friday);
+    $('weekKwBadge').textContent = 'KW ' + week.kw;
+    $('weekSchulwocheBadge').textContent = week.schoolWeek ? week.schoolWeek + '. Schulwoche' : 'unterrichtsfrei';
+    $('prevWeekBtn').disabled = week.monday === weeks[0].monday;
+    $('nextWeekBtn').disabled = week.monday === weeks[weeks.length - 1].monday;
+
+    var list = $('weekEntriesList');
+    list.innerHTML = '';
+    var weekEntries = store.forWeekOnly(week.monday).filter(visible);
+    if (!weekEntries.length) list.appendChild(el_('div', 'empty-hint', 'Noch keine allgemeinen Einträge für diese Woche'));
+    else weekEntries.forEach(function (e) { list.appendChild(entryCard(e)); });
+
+    var cols = $('dayColumns');
+    cols.innerHTML = '';
+    week.days.forEach(function (day, idx) { cols.appendChild(dayColumn(day, idx)); });
+  }
+
+  function entryCard(entry) {
+    var c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'entry-card' + (entry.done ? ' done' : '');
+    c.style.borderLeftColor = (CATS[entry.cat] || CATS.sonstiges).color;
+    c.title = (CATS[entry.cat] || CATS.sonstiges).label + ' – zum Bearbeiten klicken';
+    if (entry.start) {
+      c.appendChild(el_('span', 'time', entry.start + (entry.end ? '–' + entry.end : '')));
+    }
+    c.appendChild(el_('span', 'title', entry.title));
+    if (entry.note) {
+      c.appendChild(el_('span', 'note-flag',
+        entry.note.length > 60 ? entry.note.slice(0, 60) + '…' : entry.note));
+    }
+    c.addEventListener('click', function () { openDialog(entry); });
+    return c;
+  }
+
+  function dayColumn(day, idx) {
+    var col = document.createElement('div');
+    col.className = 'day-col' + (day.free ? ' is-free' : '') + (day.date === todayStr ? ' is-today' : '');
+
+    var head = el_('div', 'day-head', '');
+    var left = document.createElement('span');
+    left.appendChild(el_('span', 'weekday', D.WEEKDAY_SHORT[idx]));
+    left.appendChild(el_('span', 'daynum', D.ddmm(day.date)));
+    head.appendChild(left);
+
+    if (day.free) {
+      head.appendChild(el_('span', 'free-label', day.free));
+      if (day.freeKind === 'autonom') {
+        var undo = el_('button', 'day-flag', 'frei aufheben');
+        undo.type = 'button';
+        undo.addEventListener('click', function () { store.setCustomFree(day.date, null); });
+        head.appendChild(undo);
+      }
+    } else {
+      var mark = el_('button', 'day-flag', 'frei?');
+      mark.type = 'button';
+      mark.title = 'Als schulautonom freien Tag markieren';
+      mark.addEventListener('click', function () { store.setCustomFree(day.date, 'schulautonom frei'); });
+      head.appendChild(mark);
+    }
+    col.appendChild(head);
+
+    var list = el_('div', 'entries-list', '');
+    var entries = store.forDate(day.date).filter(visible);
+    if (!entries.length) list.appendChild(el_('div', 'empty-hint', 'Keine Einträge'));
+    else entries.forEach(function (e) { list.appendChild(entryCard(e)); });
+    col.appendChild(list);
+
+    var add = el_('div', 'add-entry', '');
+    var btn = el_('button', 'btn', '+ Eintrag');
+    btn.type = 'button';
+    btn.addEventListener('click', function () { openDialog({ kind: 'day', date: day.date }); });
+    add.appendChild(btn);
+    col.appendChild(add);
+    return col;
+  }
+
+  /* ================= Dialog zum Anlegen/Bearbeiten ================= */
+
+  function wireDialog() {
+    var sel = $('fCat');
+    Object.keys(CATS).forEach(function (k) {
+      sel.appendChild(new Option(CATS[k].label, k));
+    });
+    $('fAllDay').addEventListener('change', function () {
+      $('timeRow').hidden = $('fAllDay').checked;
+      if (!$('fAllDay').checked && !$('fStart').value) $('fStart').value = '08:00';
+    });
+    $('dlgCancel').addEventListener('click', function () { $('entryDialog').close(); });
+    $('dlgDelete').addEventListener('click', function () {
+      var entry = store.get(editingId);
+      $('entryDialog').close();
+      if (!entry) return;
+      store.remove(entry.id);
+      showToast('„' + entry.title + '“ gelöscht', function () { store.restore(entry); });
+    });
+    $('entryForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      saveDialog();
+    });
+  }
+
+  function openDialog(seed) {
+    var week = weekByMonday(openMonday);
+    if (!week) return;
+    editingId = seed && seed.id ? seed.id : null;
+    var e = editingId ? store.get(editingId) : null;
+
+    $('dlgTitle').textContent = editingId ? 'Eintrag bearbeiten' : 'Neuer Eintrag';
+    $('dlgDelete').hidden = !editingId;
+    $('doneWrap').hidden = !editingId;
+    $('dlgError').textContent = '';
+    $('fTitle').value = e ? e.title : '';
+    $('fCat').value = e ? e.cat : 'sonstiges';
+    $('fNote').value = e ? e.note : '';
+    $('fDone').checked = !!(e && e.done);
+
+    var when = $('fWhen');
+    when.innerHTML = '';
+    when.appendChild(new Option('Ganze Woche (' + D.ddmm(week.monday) + '–' + D.ddmm(week.friday) + ')', 'week'));
+    week.days.forEach(function (d, i) {
+      when.appendChild(new Option(
+        D.WEEKDAY_LONG[i] + ', ' + D.ddmm(d.date) + (d.free ? ' – ' + d.free : ''), d.date));
+    });
+    var isWeekEntry = e ? e.kind === 'week' : seed.kind === 'week';
+    when.value = isWeekEntry ? 'week' : (e ? e.date : seed.date);
+
+    var noTime = !(e && e.start);
+    $('fAllDay').checked = noTime;
+    $('timeRow').hidden = noTime;
+    $('fStart').value = (e && e.start) || '';
+    $('fEnd').value = (e && e.end) || '';
+
+    $('entryDialog').showModal();
+    setTimeout(function () { $('fTitle').focus(); }, 30);
+  }
+
+  function saveDialog() {
+    var title = $('fTitle').value.trim();
+    if (!title) { $('dlgError').textContent = 'Bitte einen Titel eingeben.'; return; }
+    var when = $('fWhen').value;
+    var noTime = $('fAllDay').checked;
+    var start = noTime ? null : ($('fStart').value || null);
+    var end = noTime ? null : ($('fEnd').value || null);
+    if (start && end && end < start) { $('dlgError').textContent = '„bis“ liegt vor „von“.'; return; }
+
+    var fields = {
+      title: title,
+      cat: $('fCat').value,
+      note: $('fNote').value.trim(),
+      done: $('fDone').checked && !$('doneWrap').hidden,
+      kind: when === 'week' ? 'week' : 'day',
+      date: when === 'week' ? null : when,
+      weekMonday: when === 'week' ? openMonday : null,
+      start: when === 'week' ? null : start,
+      end: when === 'week' ? null : end
+    };
+
+    if (editingId) store.update(editingId, fields);
+    else store.add(fields);
+    $('entryDialog').close();
+    if (activeCats.indexOf(fields.cat) < 0) {
+      showToast('Hinweis: die Kategorie „' + CATS[fields.cat].label + '“ ist gerade ausgeblendet');
+    }
+  }
+
+  /* ================= Toast / Banner ================= */
+
+  function showToast(text, undoFn) {
+    $('toastText').textContent = text;
+    var btn = $('toastAction');
+    btn.hidden = !undoFn;
+    btn.onclick = function () { if (undoFn) undoFn(); hideToast(); };
+    $('toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 8000);
+  }
+  function hideToast() { $('toast').hidden = true; }
+
+  function showBanner(msg) { var b = $('banner'); b.textContent = msg; b.hidden = false; }
+  function hideBanner() { $('banner').hidden = true; }
+
+  /* ================= Export / Import ================= */
+
+  function saveFile(text, filename, mime) {
+    var blob = new Blob([text], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  }
+
+  function downloadIcs() {
+    if (!store.all().length) { showToast('Noch keine Einträge zum Exportieren'); return; }
+    saveFile(SP.ics.build(year), 'schulplaner-' + year.label.replace('/', '-') + '.ics',
+      'text/calendar;charset=utf-8');
+    showToast('Kalenderdatei erzeugt – in Outlook über Datei › Öffnen und Exportieren › Importieren einlesen');
+  }
+
+  function exportBackup() {
+    saveFile(store.exportJSON(), 'schulplaner-backup-' + todayStr + '.json', 'application/json');
+    showToast('Backup gespeichert');
+  }
+
+  function importBackup(ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var n = store.importJSON(String(reader.result));
+        showToast('Import fertig – ' + n + ' Einträge insgesamt');
+      } catch (err) {
+        showBanner('Import fehlgeschlagen: ' + (err && err.message ? err.message : 'unlesbare Datei'));
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})(window.SP);
+</script>
+</body>
+</html>
