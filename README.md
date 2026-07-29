@@ -12,6 +12,8 @@ Zugeschnitten auf eine **Mittelschule mit ca. 150 Schüler:innen** (2 Klassen je
 - **Zum Suchen und Blättern online (mit einklappbaren Überschriften):**
   👉 [**Handbuch-Gesamt.md**](Handbuch-Schulentwicklung/Handbuch-Gesamt.md) — alle Kapitel in einem Dokument. Überschriften auf-/zuklappbar; Inhaltsverzeichnis oben; Volltextsuche mit Strg+F / Cmd+F.
 - **Zum Verlinken, Drucken, einzeln Bearbeiten:** die nummerierten Einzeldateien unten.
+- **Jahresplaner für das Schuljahr 2026/27 (Browser-Datei, offline nutzbar):**
+  👉 [**Werkzeuge/schulplaner-2026-27.html**](Werkzeuge/schulplaner-2026-27.html) — Wochenplaner mit Ferien, Feiertagen, Schulwochen und eigenen Terminen; Details in [Werkzeuge/README.md](Werkzeuge/README.md).
 
 ---
 
