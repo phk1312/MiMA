@@ -159,4 +159,6 @@ Die Entwicklungsziele 1, 2 und 4 entsprechen den Zielen unseres Erasmus-Plans (K
 
 ---
 
+→ Weiter mit [Kapitel 16: Geschlecht: Mädchen stärken, Rollenbilder weiten](16-Geschlecht-Rollenbilder.md) – dort finden Sie in Abschnitt 16.7 eine fertige Formulierung für ein weiteres Entwicklungsziel („Respektvolles Miteinander und offene Rollenbilder"), zum Einsetzen in Abschnitt B dieses Plans.
+
 ← Zurück zum [Inhaltsverzeichnis](00-START-HIER.md) · Erasmus-Antragstext in [Kapitel 14](14-Erasmus-Antragstext-Entwurf.md) · Vorlagen in [Kapitel 08](08-Werkzeugkasten-Vorlagen.md)

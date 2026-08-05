@@ -38,6 +38,7 @@ Zugeschnitten auf eine **Mittelschule mit ca. 150 Schüler:innen** (2 Klassen je
 | 13 | [Druckvorlagen / Drehbücher](Handbuch-Schulentwicklung/13-Druckvorlagen-Drehbuecher.md) | 6 Sitzungsblätter, Selbstcheck |
 | 14 | [Erasmus-Antragstext](Handbuch-Schulentwicklung/14-Erasmus-Antragstext-Entwurf.md) | Ausformulierter Entwurf |
 | 15 | [Fokuspapier QMS](Handbuch-Schulentwicklung/15-Fokuspapier-QMS.md) | Entwicklungsplan mit Indikatoren |
+| 16 | [Geschlecht: Mädchen stärken, Rollenbilder weiten](Handbuch-Schulentwicklung/16-Geschlecht-Rollenbilder.md) | Evidenz, sechs Bausteine, QMS-Formulierung |
 
 </details>
 

@@ -205,4 +205,60 @@ Priorisierte Leseliste für Ihre Rolle:
 
 ---
 
+## 9.11 Geschlecht, Rollenbilder und geschlechtsbezogene Gewaltprävention
+
+*Belege zu Kapitel 16. Nachträglich ergänzt, daher hier am Ende statt thematisch bei 9.8.*
+
+**Übersichtsarbeiten und Metaanalysen zur schulischen Prävention**
+- Melendez-Torres, G. J., Orr, N., Farmer, C., Shaw, N., Chollet, A., Rizzo, A. J., Berry, V., Bonell, C. et al. (2024): *School-based interventions to prevent dating and relationship violence and gender-based violence: STOP-DRV-GBV systematic review.* NIHR Public Health Research 12.03. – Die derzeit umfassendste Übersicht; Kernbefund: Wirkung vorhanden, Effekte klein, wirksame Programme sind mehrkomponentig → [journalslibrary.nihr.ac.uk](https://journalslibrary.nihr.ac.uk/phr/KTWR6997) · [ncbi.nlm.nih.gov](https://www.ncbi.nlm.nih.gov/books/NBK601094/)
+- Melendez-Torres, G. J. et al. (2023): *School-based interventions to prevent dating and relationship violence and gender-based violence: systematic review and network meta-analysis.* American Journal of Public Health, 113(3) → [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9932388/)
+- Metaanalyse zu psychosozialen Programmen gegen sexuelle Gewalt im Jugendalter (JAMA Pediatrics 2022), 20 Trials, 37.294 Jugendliche. – Signifikante Reduktion der Täterschaft, Odds Ratio ca. 0,83 → [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/36346627/)
+- Kettrey, H. H. & Marx, R. A. (2019): *Does the gendered approach of bystander programs matter in the prevention of sexual assault among adolescents and college students?* – Effekt auf Eingreifen belegt, kein signifikanter Effekt auf Täterschaft → [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/31292784/)
+- Villardón-Gallego, L. et al. (2023): *Early educational interventions to prevent gender-based violence: a systematic review* → [pmc.ncbi.nlm.nih.gov](https://pmc.ncbi.nlm.nih.gov/articles/PMC9819047/)
+
+**Einzelprogramme mit kontrollierter Evaluation**
+- Taylor, B., Stein, N. et al.: *Shifting Boundaries* – RCT in 35 New Yorker Middle Schools; die **bauliche/organisatorische** Komponente war die wirksame, nicht das Klassencurriculum → [ojp.gov](https://www.ojp.gov/library/publications/shifting-boundaries-final-report-experimental-evaluation-youth-dating-violence) · [nij.ojp.gov](https://nij.ojp.gov/library/publications/effectiveness-shifting-boundaries-teen-dating-violence-prevention-program) · Materialübersicht: [wcwonline.org](https://mail.wcwonline.org/images/stories/projects/datingviolence/ShiftingBoundariesResearchSummary_update_dec2022_w_refs_5pages.pdf)
+- Niolon, P. H. et al.: *Dating Matters* (US-CDC) – Cluster-RCT gegen ein bereits als wirksam anerkanntes Vergleichsprogramm; ca. 11 % weniger Mobbing- und Gewalttäterschaft, 9 % weniger Waffenmitführen → [stacks.cdc.gov](https://stacks.cdc.gov/view/cdc/95044) · [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/31833020/)
+- Miller, E. et al.: *Coaching Boys Into Men* – Cluster-RCT mit Sporttrainern; 12-Monats-Follow-up mit reduzierter Gewaltausübung. Middle-School-Variante: Effekte auf Erkennen und Eingreifen, **nicht** auf Täterschaft → [jahonline.org](https://www.jahonline.org/article/S1054-139X(12)00052-3/fulltext) · [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/31930358/) · Modellrechnung verhinderter Fälle: [link.springer.com](https://link.springer.com/content/pdf/10.1007/s11121-021-01210-1.pdf)
+- Jayachandran, S., Dhar, D. & Jain, T.: *Reshaping Adolescents' Gender Attitudes: Evidence from a School-Based Experiment in India.* American Economic Review. – RCT in 314 Schulen; ca. 0,18 SD Einstellungsänderung, Effekte zwei Jahre nach Programmende noch nachweisbar. Der Wirkmechanismus ist die **wiederholte moderierte Diskussion**, nicht der Input → [aeaweb.org](https://www.aeaweb.org/articles?from=f&id=10.1257/aer.20201112) · [nber.org](https://www.nber.org/papers/w25331)
+- Pagani, S., Hunter, S. C., Lawrence, D. & Elliott, M. A. (2023): *Evaluating Mentors in Violence Prevention: a longitudinal, multilevel assessment of outcome changes.* Journal of Youth and Adolescence. – **Nullbefund** über 17 schottische Schulen; als eine Erklärung nennen die Autor:innen die Entwicklung zu einem geschlechtsneutraleren Ansatz → [link.springer.com](https://link.springer.com/10.1007/s10964-023-01781-y)
+- Equimundo/Promundo: *Program H – A Review of the Evidence.* – Drei RCTs, neun quasi-experimentelle Studien; Standard für Gruppenarbeit mit Burschen zu Männlichkeitsnormen → [equimundo.org](https://www.equimundo.org/programs/program-h/)
+
+**Männlichkeit als Konzept und als Gesundheitsfaktor**
+- Connell, R.: Arbeiten zu hegemonialer, komplizenhafter, untergeordneter und marginalisierter Männlichkeit. – Grundlage der Begriffsklärung in Kapitel 16.1.
+- Elliott, K. (2016): *Caring Masculinities: Theorizing an Emerging Concept.* Men and Masculinities, 19(3). – Definition über die **Verbindung** von Herrschaftsverzicht und Sorge-Werten; theoretisches Zielbild, kein evaluiertes Programm → [journals.sagepub.com](https://journals.sagepub.com/doi/abs/10.1177/1097184X15576203)
+- Vandello, J. A. & Bosson, J. K. (2008 ff.): *Precarious Manhood* und Folgearbeiten. – Mannsein als Status, der bewiesen und verteidigt werden muss; Gender-Bedrohung erhöht aggressive Demonstration → [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/19025286/)
+- Wong, Y. J., Ho, M.-H. R., Wang, S.-Y. & Miller, I. S. K. (2017): *Meta-analyses of the relationship between conformity to masculine norms and mental health-related outcomes.* Journal of Counseling Psychology, 64(1). – 78 Stichproben; ungünstige Zusammenhänge besonders bei Selbstgenügsamkeit, Playboy-Norm und Machtausübung über Frauen → [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/27869454/)
+- Way, N. (2011): *Deep Secrets. Boys' Friendships and the Crisis of Connection.* Harvard University Press. – Längsschnittbefunde zu Freundschaftsverlust in der Adoleszenz; Widerstand gegen Männlichkeitsnormen geht mit besserer Anpassung einher → [hup.harvard.edu](https://www.hup.harvard.edu/books/9780674061361)
+- Flood, M. et al. (2024): *A Critical Stocktake of Community-Based Healthy Masculinities Programs in Victoria, Australia.* – Typische Fehler in Programmen mit Burschen und Männern → [journals.sagepub.com](https://journals.sagepub.com/doi/full/10.1177/10608265241249941)
+
+**Mädchen stärken**
+- Pahlke, E., Hyde, J. S. & Allison, C. M. (2014): *The effects of single-sex compared with coeducational schooling on students' performance and attitudes: a meta-analysis.* Psychological Bulletin, 140(4). – 184 Studien, ca. 1,6 Mio. Schüler:innen; in kontrollierten Studien **keine** Vorteile monoedukativen Unterrichts → [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/24491022/)
+- Integrative Übersichtsarbeit zu Empowerment Self-Defense (Journal of the American Psychiatric Nurses Association 2024). – Belege für weniger versuchte und vollendete Vergewaltigungen; **Achtung auf die Programmdefinition**, siehe die Debatte Hollander u.a. vs. Kettrey u.a. im Journal of Adolescent Health 2024 → [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/38794955/)
+- Zu Stereotype Threat und Interventionen: Sammelband-Beiträge zu identitätsbezogenen Interventionen in der Schule → [link.springer.com](https://link.springer.com/chapter/10.1007/978-3-658-37262-0_5); zur begrenzten Wirkung reiner Aufklärung über Stereotype Threat → [link.springer.com](https://link.springer.com/article/10.1007/s42010-021-00124-9)
+- Zum österreichischen Befund des größten PISA-Geschlechterunterschieds in Mathematik (PISA 2015) und zur Frage der Stichprobenselektivität → [researchgate.net](https://www.researchgate.net/publication/320358580)
+
+**Aktuelle Lage in Schulen: Online-Misogynie**
+- Wescott, S., Roberts, S. et al. (Monash University): Forschung zu „Manfluencer"-Kultur in australischen Schulen → [monash.edu](https://www.monash.edu/news/articles/research-exposes-alarming-impact-of-manfluencer-culture-on-australian-schools)
+- University of York (2025): Lehrkräftebefragung zur Manosphere; 90 % der befragten Sekundarlehrkräfte wünschen Unterrichtsmaterial → [york.ac.uk](https://www.york.ac.uk/news-and-events/news/2025/research/school-teachers-challenges-online-misogyny/)
+- NASUWT (Großbritannien): Jahreserhebungen zu Misogynie-Erfahrungen von Lehrkräften → [nasuwt.org.uk](https://www.nasuwt.org.uk/article-listing/misogyny-in-schools-hits-new-high.html)
+
+**Rahmen, Anlaufstellen und Materialien im deutschsprachigen Raum**
+
+| Was | Quelle |
+|---|---|
+| Istanbul-Konvention Artikel 14, Checkliste für Bildungsprofis | [coe.int](https://www.coe.int/en/web/istanbul-convention/-/preventing-violence-against-women-through-education-new-publication-on-article-14-of-the-istanbul-convention) |
+| Geschlechtersensible Berufsorientierung, Unterrichtsmaterialien (Österreich) | [thema.schule.at](https://thema.schule.at/thema/detail/berufsorientierung-ohne-klischees.html) |
+| Bubenarbeit an Schulen, 10–19 Jahre (Oberösterreich) | [frauenreferat-ooe.at](https://frauenreferat-ooe.at/2680.htm) |
+| Reflexive Geschlechterpädagogik, Handreichungen | [frauenreferat-ooe.at](https://frauenreferat-ooe.at/1724.htm) |
+| „Respekt: Gemeinsam stärker!" – Whole-School-Programm für Wiener Mittelschulen | [jugendzentren.at](http://jugendzentren.at/publikationen-blog/blog/respekt-gemeinsam-staerker/) |
+| Schulsozialarbeit in Österreich | [bmbwf.gv.at](https://www.bmbwf.gv.at/schulsozialarbeit) |
+| Respectful Relationships – Gesamtmodell und Materialien (Victoria, Australien) | [ourwatch.org.au](https://www.ourwatch.org.au/education) · [schools.vic.gov.au](https://www.schools.vic.gov.au/respectful-relationships-whole-school-approach) |
+| HEROES – feministisches Jungenprojekt, Peer-to-Peer (Deutschland) | [heroes-net.de](https://www.heroes-net.de/) |
+| Dissens – Institut für Bildung und Forschung: geschlechterreflektierte Pädagogik | [dissens.de](https://www.dissens.de/bildung-und-beratung) |
+
+**Was in diesem Quellenblock ausdrücklich fehlt:** belastbare, primärquellengestützte **Femizid-Zahlen für Österreich**. Sie wechseln jährlich und werden je nach Definition unterschiedlich gezählt. Holen Sie sie tagesaktuell beim Bundeskriminalamt bzw. beim Verein Autonome Österreichische Frauenhäuser (AÖF) und notieren Sie Quelle und Stichtag. Ebenso zu prüfen: der aktuelle Stand zu Kinderschutzkonzepten und Kinderschutzbeauftragten an österreichischen Schulen – bitte bei der Bildungsdirektion erfragen, nicht aus Sekundärquellen zitieren.
+
+---
+
 ← Zurück zum [Inhaltsverzeichnis](00-START-HIER.md)

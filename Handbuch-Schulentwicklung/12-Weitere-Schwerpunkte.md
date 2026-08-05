@@ -110,7 +110,7 @@ So könnten Sie das Vorhandene bündeln, ohne etwas abzuschaffen:
 | Säule | Was darin aufgeht | Wer trägt es |
 |---|---|---|
 | **1. Wirtschaft und Zukunft** | Wirtschaftsbildung, Berufsorientierung, Entrepreneurship, Unternehmerführerschein, ein authentisches Produkt pro Jahrgang | Wirtschafts-Team |
-| **2. Gesund und gemeinsam** | Gesunde Schule, Bewegung/TBE, soziales Lernen, Klassenklima, Musik und Auftritt | Gesundheits-Team + Musik |
+| **2. Gesund und gemeinsam** | Gesunde Schule, Bewegung/TBE, soziales Lernen, Klassenklima, respektvolles Miteinander und Rollenbilder ([Kapitel 16](16-Geschlecht-Rollenbilder.md)), Musik und Auftritt | Gesundheits-Team + Musik |
 | **3. Europa** | Erasmus+, eTwinning, Sprachen | Erasmus-Team |
 | **Fundament: Lesen, Sprache und Unterrichtsqualität** | Unterrichtsentwicklung, Fachgruppenarbeit, Förderarchitektur, Klassenführungsroutinen | Sie + Fachgruppen |
 
@@ -122,7 +122,7 @@ So könnten Sie das Vorhandene bündeln, ohne etwas abzuschaffen:
 
 ## 12.6 Was Sie in den nächsten drei Jahren definitiv nicht neu aufsetzen sollten
 
-- **Keinen zusätzlichen Profilschwerpunkt** mit eigener Struktur, Koordination und Zertifizierung.
+- **Keinen zusätzlichen Profilschwerpunkt** mit eigener Struktur, Koordination und Zertifizierung. Das gilt auch für das Thema Geschlecht und Rollenbilder: [Kapitel 16](16-Geschlecht-Rollenbilder.md) ist ausdrücklich als *inhaltliche Vertiefung der Säule „Gesund und gemeinsam"* angelegt, nicht als fünfter Schwerpunkt – siehe die Abgrenzung in Abschnitt 16.0.
 - **Kein zweites Gütesiegel** parallel zur Erasmus-Akkreditierung. Beides gleichzeitig überlastet die gleichen Personen. Reihenfolge: erst Erasmus, dann – wenn überhaupt – ein weiteres Siegel.
 - **Keinen Digitalisierungs- oder KI-Schwerpunkt.** Digitale Grundbildung ist seit dem Schuljahr 2022/23 ohnehin Pflichtgegenstand in der Sekundarstufe I; das genügt als Rahmen. Für KI reicht eine kleine Erprobungsgruppe (Kapitel 02, C3).
 - **Kein neues Beurteilungssystem.** Hoher Konfliktpreis, mittlere Evidenz. Wenn überhaupt: Qualität der KEL-Gespräche verbessern (Kapitel 02, B6).

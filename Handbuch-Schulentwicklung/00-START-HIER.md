@@ -46,8 +46,9 @@ Das Handbuch ist so gebaut, dass Sie es **nicht von vorne bis hinten lesen müss
 | 13 | [Druckvorlagen](13-Druckvorlagen-Drehbuecher.md) | 6 Sitzungsdrehbücher als Einzelblätter zum Austeilen, Selbstcheck Klassenführung, Ergebnisblatt | Zum Ausdrucken vor jeder Sitzung |
 | 14 | [Erasmus-Antragstext](14-Erasmus-Antragstext-Entwurf.md) | Ausformulierter Entwurf des Erasmus-Plans nach der Bewertungslogik, mit Platzhaltern | Bei der Antragstellung |
 | 15 | [Fokuspapier QMS](15-Fokuspapier-QMS.md) | Ausformulierter Entwicklungsplan mit Zielen, Indikatoren, Kurzfassung zum Aushängen | Für den QMS-Prozess |
+| 16 | [Geschlecht: Mädchen stärken, Rollenbilder weiten](16-Geschlecht-Rollenbilder.md) | Evidenzlage zu geschlechtsbezogener Gewaltprävention, sechs Bausteine, Best-Case-Beispiele, fertige QMS-Formulierung | Bei Fragen zu Klima, Rollenbildern, Gewaltprävention |
 
-**Kapitel 10–12 sind Ergänzungen aufgrund Ihrer Rückmeldungen** (Fachgruppen nur im Rahmen der Dienstbesprechung und maximal eine Stunde; Klassenführung bei einigen Lehrkräften ein Thema; Chorproblem ist Strukturarbeit der Leitung, nicht Kompetenz oder Motivation der Kinder). Wo sie älteren Kapiteln widersprechen, gilt das spätere Kapitel.
+**Kapitel 10–16 sind Ergänzungen aufgrund Ihrer Rückmeldungen** (Fachgruppen nur im Rahmen der Dienstbesprechung und maximal eine Stunde; Klassenführung bei einigen Lehrkräften ein Thema; Chorproblem ist Strukturarbeit der Leitung, nicht Kompetenz oder Motivation der Kinder; Geschlecht und Rollenbilder als Vertiefung der Säule „Gesund und gemeinsam", nicht als neuer Schwerpunkt). Wo sie älteren Kapiteln widersprechen, gilt das spätere Kapitel.
 
 ---
 
